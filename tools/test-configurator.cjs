@@ -33,3 +33,13 @@ assert.equal(input.value,'');
 assert.equal(rendered,'');
 assert(generated.includes(template.slice(start,end)));
 console.log('PASS: all custom icons survive input/change order, preview selection and clearing; generated helper current');
+const marker="document.getElementById('load').onclick=()=>{";
+const parser=template.slice(template.indexOf(marker)+marker.length,template.indexOf(' const config=inputValue.split'))+'\nresult=inputValue;';
+for(const prefix of ['', 'theme=christmas;', 'theme=christmas-snow;']) {
+ const context={document:{getElementById(){return {value:prefix+'icons=active;layout=left;Brama|100|100'};}},theme:{},showIcons:{},activeOnly:{},position:{}};
+ vm.runInNewContext(parser,context);
+ assert.equal(context.theme.value,prefix?prefix.slice(6,-1):'off');
+ assert.equal(context.position.value,'left');assert.equal(context.activeOnly.checked,true);
+ assert.equal(context.result,'Brama|100|100');
+}
+console.log('PASS: theme import retains icon visibility, layout and existing rows');

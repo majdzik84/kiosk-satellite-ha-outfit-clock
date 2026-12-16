@@ -16,6 +16,7 @@ def generate():
     html=html.replace('fonts/Outfit.ttf',uri(folder/'fonts/Outfit.ttf','font/ttf'))
     js=(folder/'clock.js').read_text(encoding='utf-8')
     icons={p.stem:uri(p,'image/svg+xml') for p in (folder/'weather-icons').glob('*.svg')}
+    js=js.replace("'christmas.svg'",json.dumps(uri(folder/'christmas.svg','image/svg+xml')))
     js=js.replace("'weather-icons/' + icon + '.svg'",'inlineIcons[icon]')
     script='window.clockOptions=%CLOCK_OPTIONS_JSON%;\nconst inlineIcons='+json.dumps(icons)+';\n'+js
     assert not re.search(r'</script',script,re.I)

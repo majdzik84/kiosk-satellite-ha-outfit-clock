@@ -6,22 +6,24 @@ const path = require('node:path');
 const source = fs.readFileSync(path.join(__dirname,'../assets/clock/clock.js'),'utf8');
 function fixture(timestamp,options={},inline=false) {
  let now=timestamp;
+ const events={},frames=new Map();let frameId=0;
+ const ctx={clearRect(){},beginPath(){},moveTo(){},arc(){},fill(){}};
  class Clock extends Date { constructor(...args) { super(...(args.length ? args : [now])); } }
  function element() {
   let text='';
   return {style:{setProperty(){}},children:[],offsetWidth:800,scrollWidth:800,offsetHeight:500,
-   addEventListener(){},appendChild(child){this.children.push(child);},
+   setAttribute(){},getContext(){return ctx;},addEventListener(){},insertBefore(child){this.children.unshift(child);},appendChild(child){this.children.push(child);},
    get textContent(){return text+this.children.map(c=>c.textContent).join('');},
    set textContent(value){text=value;this.children=[];}};
  }
  const elements=Object.fromEntries(['dashboard','clock','date','weatherIcon','tempValue','status','indicators'].map(id=>[id,element()]));
  const document={getElementById:id=>elements[id],body:element(),documentElement:element(),
   createElement:element,createTextNode:text=>({textContent:text}),
-  fonts:{ready:Promise.resolve()},addEventListener(){}};
+  hidden:false,fonts:{ready:Promise.resolve()},addEventListener(e,f){events[e]=f;},removeEventListener(e){delete events[e];}};
  const context=vm.createContext({document,Date:Clock,Intl,console,btoa:s=>Buffer.from(s,'binary').toString('base64'),location:{hash:'#'+encodeURIComponent(JSON.stringify(options))},
-  innerWidth:800,innerHeight:1280,window:{addEventListener(){},...(inline ? {clockOptions:options} : {})},setInterval(){}});
+  requestAnimationFrame(f){frames.set(++frameId,f);return frameId;},cancelAnimationFrame(id){frames.delete(id);},innerWidth:800,innerHeight:1280,window:{addEventListener(e,f){events[e]=f;},removeEventListener(e){delete events[e];},...(inline ? {clockOptions:options} : {})},setInterval(){}});
  vm.runInContext(source,context);
- return {elements,update(timestamp){now=timestamp;vm.runInContext('updateTime()',context);}};
+ return {elements,document,frames,events,update(timestamp){now=timestamp;vm.runInContext('updateTime()',context);}};
 }
 const clock=fixture('2026-10-04T09:15:00Z',{temperatureText:'18.4 °C',icon:'partlycloudy',oneColor:'#00FF00'});
 assert.equal(clock.elements.clock.textContent,'11:15');
@@ -64,3 +66,20 @@ const gate=fixture('2026-10-04T09:15:00Z',{info1Visible:true,info1Tone:'alert',i
 const gateSvg=Buffer.from(gate.elements.indicators.children[0].children[0].src.split(',')[1],'base64').toString();
 assert(gateSvg.includes('stroke="#123456"'));
 assert(gateSvg.includes('viewBox="0 0 64 64"'));
+
+const plain=fixture('2026-12-16T10:00:00Z');
+assert.equal(plain.document.body.children.length,0);
+assert.equal(plain.frames.size,0);
+const festive=fixture('2026-12-16T10:00:00Z',{christmasTheme:'christmas'});
+assert.equal(festive.document.body.children[0].children.length,1);
+assert.equal(festive.frames.size,0);
+const snow=fixture('2026-12-16T10:00:00Z',{christmasTheme:'christmas-snow'});
+const canvas=snow.document.body.children[0].children[1];
+assert(canvas.width*canvas.height<=144000);
+assert.equal(snow.frames.size,1);
+snow.document.hidden=true;snow.events.visibilitychange();assert.equal(snow.frames.size,0);
+snow.document.hidden=false;snow.events.visibilitychange();assert.equal(snow.frames.size,1);
+snow.events.visibilitychange();assert.equal(snow.frames.size,1);
+snow.events.pagehide();assert.equal(snow.frames.size,0);
+assert.equal(canvas.width,1);assert.equal(canvas.height,1);
+console.log('PASS: theme defaults off, static mode has no animation, snow bitmap bounded, pause/resume and cleanup');
