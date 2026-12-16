@@ -140,6 +140,12 @@ public final class ClockPlugin implements KioskPlugin {
         }
         data.put("statusText",status.toString());
         String layout=text(settings.get("infoLayout"));
+        String theme="off";
+        if (layout.startsWith("theme=christmas;") || layout.startsWith("theme=christmas-snow;")) {
+            int separator=layout.indexOf(';');
+            theme=layout.substring(6,separator); layout=layout.substring(separator+1);
+        }
+        data.put("christmasTheme",theme);
         boolean iconsEnabled=!layout.startsWith("icons=off;");
         boolean activeOnly=layout.startsWith("icons=active;");
         if (!iconsEnabled) layout=layout.substring("icons=off;".length());
