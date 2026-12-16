@@ -178,6 +178,14 @@ public final class ClockPluginTest {
         plugin.onEvent("ks.ha.entity.cover.gate",snapshot("available","closed"));
         plugin.onEvent("ks.ha.entity.binary_sensor.motion",snapshot("available","off"));plugin.configure(settings);
         for(int i=1;i<=5;i++) assert host.data.get("info"+i+"Visible").equals(false);
+        String oldLayout=(String)settings.get("infoLayout");
+        for(String theme : Arrays.asList("christmas","christmas-snow")) {
+            settings.put("infoLayout","theme="+theme+";"+oldLayout);plugin.configure(settings);
+            assert host.data.get("christmasTheme").equals(theme);
+            assert host.data.get("infoPosition").equals("left");
+        }
+        settings.put("infoLayout",oldLayout);plugin.configure(settings);
+        assert host.data.get("christmasTheme").equals("off");
         plugin.stop(); host.stopped=true;
         Thread.sleep(1100);
         plugin.onEvent("ks.ha.entity.weather.home",snapshot("available","rainy"));
