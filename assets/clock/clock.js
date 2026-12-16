@@ -135,7 +135,7 @@ function startChristmasSnow(layer) {
  // Bound the backing bitmap to 480 x 300 (or its portrait equivalent).
  // Positions use elapsed seconds so motion is independent of refresh rate.
  const flakes=Array.from({length:24},()=>({x:Math.random(),y:Math.random(),
-  speed:.012+Math.random()*.018,phase:Math.random()*Math.PI*2,r:.4+Math.random()*.65}));
+  speed:.012+Math.random()*.018,phase:Math.random()*Math.PI*2,r:.65+Math.random()*.85}));
  function resize() {
   const scale=Math.min(1,480/Math.max(innerWidth,innerHeight),300/Math.min(innerWidth,innerHeight));
   width=canvas.width=Math.max(1,Math.round(innerWidth*scale));
@@ -146,7 +146,7 @@ function startChristmasSnow(layer) {
   if(!last||now-last>=50) {
    const dt=last?Math.min((now-last)/1000,.1):0;last=now;
    ctx.clearRect(0,0,width,height);
-   ctx.fillStyle='rgba(243,229,200,0.42)';ctx.beginPath();
+   ctx.fillStyle='rgba(255,247,226,0.72)';ctx.beginPath();
    flakes.forEach(f=>{
     f.y=(f.y+dt*f.speed)%1;f.phase+=dt*.7;
     const x=(f.x+Math.sin(f.phase)*.012)*width,y=f.y*height;
