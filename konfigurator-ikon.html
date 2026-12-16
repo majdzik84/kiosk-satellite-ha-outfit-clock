@@ -41,6 +41,11 @@ position.style.cssText='font:inherit;padding:10px;background:#0f172a;color:white
 const positionLabel=document.createElement('label');positionLabel.textContent='Położenie ikon';positionLabel.htmlFor='position';
 const cardsContainer=document.getElementById('cards');cardsContainer.before(positionLabel,position);position.style.marginBottom='24px';
 position.addEventListener('change',update);
+const theme=document.createElement('select');theme.id='christmas-theme';theme.style.cssText=position.style.cssText;
+theme.innerHTML='<option value="off">Wyłączony</option><option value="christmas">Złote ozdoby — bez animacji</option><option value="christmas-snow">Złote ozdoby i delikatny śnieg</option>';
+const themeLabel=document.createElement('label');themeLabel.textContent='Motyw świąteczny (plugin 1.8.0+)';themeLabel.htmlFor=theme.id;
+cardsContainer.before(themeLabel,theme);theme.addEventListener('change',update);
+const themeNote=document.createElement('p');themeNote.textContent='Najlżejszy wariant: same ozdoby. Śnieg zwiększa obciążenie grafiki. Wczytaj stare ustawienia przed zmianą motywu, aby zachować nazwy i ikony.';cardsContainer.before(themeNote);
 const cards=document.getElementById('cards'),rows=[];
 const fallback=mdiIcons['checkbox-blank-circle-outline'];
 for(let i=0;i<5;i++) {
@@ -88,12 +93,15 @@ function update(){
   if(/[;|]/.test(name)||/[;|]/.test(icon)) invalid=true;
   output.push([name,get('iconSize'),get('textSize'),custom?icon:(icon?'mdi:'+icon:''),get('active').toUpperCase(),get('inactive').toUpperCase()].join('|'));
  });
- const value=(showIcons.checked?(activeOnly.checked?'icons=active;':''):'icons=off;')+'layout='+position.value+';'+output.join(';');document.getElementById('result').value=value;
+ const value=(theme.value==='christmas'||theme.value==='christmas-snow'?'theme='+theme.value+';':'')+(showIcons.checked?(activeOnly.checked?'icons=active;':''):'icons=off;')+'layout='+position.value+';'+output.join(';');document.getElementById('result').value=value;
  document.getElementById('notice').textContent=invalid ? 'Nazwa i ikona nie mogą zawierać znaków ; ani |.' : (value.length>512 ? 'Za długie ustawienia ('+value.length+'/512). Skróć nazwy lub nazwy ikon.' : value.length+'/512 znaków');
  document.getElementById('copy').disabled=invalid||value.length>512;
 }
 document.getElementById('load').onclick=()=>{
  let inputValue=document.getElementById('import').value;
+ const themePrefix=inputValue.match(/^theme=(christmas|christmas-snow);/);
+ theme.value=themePrefix?themePrefix[1]:'off';
+ if(themePrefix) inputValue=inputValue.slice(themePrefix[0].length);
  showIcons.checked=!inputValue.startsWith('icons=off;');
  activeOnly.checked=inputValue.startsWith('icons=active;');
  if(!showIcons.checked) inputValue=inputValue.slice('icons=off;'.length);

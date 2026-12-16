@@ -1,5 +1,11 @@
 # Historia zmian
 
+## 1.8.0 — 2026-12-16
+
+- Opcjonalny motyw świąteczny: statyczne złote ozdoby albo ozdoby ze śniegiem. Domyślnie wyłączony.
+- Śnieg: 24 płatki, maksymalnie 20 odrysowań/s, bitmapa do 144 tys. pikseli; pauza w tle i sprzątanie przy opuszczeniu strony. Respektuje ograniczenie animacji systemu.
+- Wybór w konfiguratorze, zapisany w dotychczasowym polu: zachowane 20 ustawień i zgodność starych konfiguracji.
+
 ## 1.7.1 — 2026-10-08
 
 - Tryb warunkowy pokazuje cały pasek ikon, również pozycje nieaktywne, gdy co najmniej jedna skonfigurowana encja jest aktywna, alarmowa lub w ruchu.
