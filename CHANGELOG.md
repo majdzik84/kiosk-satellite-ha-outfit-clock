@@ -1,5 +1,11 @@
 # Historia zmian
 
+## 1.8.1 — 2026-12-16
+
+- Rozjaśniono złoto i zwiększono widoczność świątecznych ozdób.
+- Kontury grubsze o 70%, choinki i kokarda większe o około 12–14%.
+- Bez nowych animacji, filtrów ani zmian ustawień.
+
 ## 1.8.0 — 2026-12-16
 
 - Opcjonalny motyw świąteczny: statyczne złote ozdoby albo ozdoby ze śniegiem. Domyślnie wyłączony.
