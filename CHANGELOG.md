@@ -1,5 +1,10 @@
 # Historia zmian
 
+## 1.8.3 — 2026-12-16
+
+- Subtelny, asymetryczny zestaw różnych gwiazdek, śnieżynek i punktów w prawym górnym rogu, inspirowany zdjęciem użytkownika.
+- Statyczne złote cieniowanie gradientem; choinka bez zmian.
+
 ## 1.8.2 — 2026-12-16
 
 - Kokardę zastąpiono gwiazdami różnej wielkości.
