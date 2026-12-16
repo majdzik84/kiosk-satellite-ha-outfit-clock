@@ -1,5 +1,10 @@
 # Historia zmian
 
+## 1.8.2 — 2026-12-16
+
+- Kokardę zastąpiono gwiazdami różnej wielkości.
+- Uproszczono dekorację do jednej dużej choinki w dolnym rogu i gwiazd wzdłuż górnej krawędzi. Usunięto małe choinki i linie krajobrazu.
+
 ## 1.8.1 — 2026-12-16
 
 - Rozjaśniono złoto i zwiększono widoczność świątecznych ozdób.
