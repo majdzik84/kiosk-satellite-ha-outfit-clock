@@ -79,3 +79,15 @@ W diagnostycznym APK opartym na KioskSatellite 2026.10.15 (313) dodano przezrocz
 ## 8. Zgłaszanie problemów
 
 Podaj wersję pluginu, KioskSatellite, Androida, WebView, model tabletu, kroki odtworzenia i wynik oczekiwany. Do problemów renderowania pomocne są nagranie oraz logi z chwili zdarzenia. Nie załączaj tokenów, haseł ani pełnego eksportu konfiguracji aplikacji.
+
+## 9. Opcjonalny motyw świąteczny (1.8.0)
+
+Otwórz aktualny `konfigurator-ikon.html`. Wklej bieżącą wartość pola „Nazwy, ikony i wygląd pięciu pozycji” do „Dotychczasowe ustawienia” i kliknij „Wczytaj ustawienia”. Wybierz „Motyw świąteczny”, skopiuj wynik i wklej go z powrotem do tego samego pola w KS. Encje pozostają zapisane oddzielnie i nie wymagają ponownego wybierania.
+
+- Wyłączony: dotychczasowy wygląd, bez tworzenia warstwy dekoracji i canvas.
+- Złote ozdoby: statyczny lokalny SVG z choinkami i kokardą, bez dodatkowego timera lub animacji. Zalecany na Fire przy problemach z pamięcią graficzną.
+- Złote ozdoby i śnieg: 24 płatki, maksymalnie 20 odrysowań na sekundę, bitmapa nie większa niż 144 000 pikseli. Animacja zatrzymuje się po ukryciu dokumentu; zamknięcie zwalnia bitmapę. Systemowe ograniczenie animacji wyłącza śnieg.
+
+Domyślnie motyw jest wyłączony. Zapis korzysta z prefiksu `theme=christmas;` lub `theme=christmas-snow;` przed dotychczasową konfiguracją ikon. Usunięcie tego prefiksu wyłącza motyw. Nie zmieniono liczby 20 ustawień ani formatu starych nazw i ikon. Motyw wymaga pluginu 1.8.0; nie wklejaj prefiksu do starszej wersji.
+
+Śnieg wymaga ciągłego rysowania i może zwiększać zużycie CPU/GPU. Nie potwierdzono jeszcze jego długotrwałego zachowania na fizycznych tabletach. Nie jest poprawką wycieku pamięci hosta/WebView.
