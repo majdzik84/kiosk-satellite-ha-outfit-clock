@@ -4,6 +4,8 @@ import me.jxl.kiosk.plugins.PluginHost;
 public final class ClockPluginTest {
     static final class Host implements PluginHost {
         final Set<String> subscriptions=new HashSet<>();
+        Map<String,Object> saved; int saves;
+        public void saveSettings(Map<String,Object> values) { saved=new LinkedHashMap<>(values);saves++; }
         Map<String,Object> data; int publications; boolean stopped; ClockPlugin plugin;
         public void subscribe(String event) { subscriptions.add(event); }
         public void unsubscribe(String event) { subscriptions.remove(event); }
@@ -29,6 +31,7 @@ public final class ClockPluginTest {
         data.put("attributes",attributes); return data;
     }
     public static void main(String[] args) throws Exception {
+        ClockSettingsTest.run();
         assert "overcast".equals(ClockPlugin.iconFor("cloudy",true,81));
         assert "cloudy".equals(ClockPlugin.iconFor("cloudy",false,80));
         assert "partlycloudy-night2".equals(ClockPlugin.iconFor("partlycloudy",false,20));
