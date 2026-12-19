@@ -2,9 +2,13 @@
 
 Wygaszacz KioskSatellite SDK 1: zegar HH:mm i polska data (Europe/Warsaw), temperatura HA i lokalne animowane ikony pogody. Czcionka Outfit (300/400/600) jest w paczce. HTML nie pobiera nic z internetu i nie zawiera tokenu HA.
 
-Pobieranie: [ZIP pluginu 1.9.0](https://github.com/majdzik84/kiosk-satellite-ha-outfit-clock/releases/download/v1.9.0/ha-outfit-clock-1.9.0.zip) · [wersja 1.8.3 dla starszych KS](https://github.com/majdzik84/kiosk-satellite-ha-outfit-clock/releases/tag/v1.8.3) · [wszystkie wydania](https://github.com/majdzik84/kiosk-satellite-ha-outfit-clock/releases).
+Pobieranie: [ZIP pluginu 1.10.0](https://github.com/majdzik84/kiosk-satellite-ha-outfit-clock/releases/download/v1.10.0/ha-outfit-clock-1.10.0.zip) · [wersja 1.8.3 dla starszych KS](https://github.com/majdzik84/kiosk-satellite-ha-outfit-clock/releases/tag/v1.8.3) · [wszystkie wydania](https://github.com/majdzik84/kiosk-satellite-ha-outfit-clock/releases).
 
 Dokumentacja: [historia zmian](CHANGELOG.md), [wydanie 1.7.1](docs/RELEASE-1.7.1.md), [współtworzenie](CONTRIBUTING.md).
+
+## Nowy motyw w 1.10.0
+
+W ustawieniach **Motyw → Motyw świąteczny** wybierz **Gałązka i bombki ze śniegiem**. Dekoracje odpowiadają zaakceptowanej wizualizacji: gałązka świerku, dwie cieniowane bombki i zarys zaspy. Śnieg korzysta z dotychczasowych limitów; pozostałe motywy pozostają dostępne. Wymaga KS 2026.12.19+.
 
 ## Nowość w 1.9.0 — bez generatora
 

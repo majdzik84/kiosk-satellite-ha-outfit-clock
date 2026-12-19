@@ -1,5 +1,12 @@
 # Historia zmian
 
+## 1.10.0
+
+- Nowy motyw „Gałązka i bombki ze śniegiem”: świerk, szampańska i ciemnoczerwona bombka oraz delikatny zarys śniegu na dole.
+- Wygląd przeniesiony z zaakceptowanej wizualizacji, wszystkie dekoracje statyczne i lokalne.
+- Ten sam ograniczony śnieg: 24 płatki, maksymalnie 20 odrysowań/s, pauza w tle i sprzątanie bitmapy.
+- Zachowane poprzednie motywy, formularze i ustawienia. Bez harmonogramu.
+
 ## 1.9.0
 
 - Konfiguracja nazw, ikon, rozmiarów i kolorów bezpośrednio w KioskSatellite i Remote Admin: lista do pięciu pozycji z możliwością zmiany kolejności.
