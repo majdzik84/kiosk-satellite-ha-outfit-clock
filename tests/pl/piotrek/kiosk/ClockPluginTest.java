@@ -182,7 +182,7 @@ public final class ClockPluginTest {
         plugin.onEvent("ks.ha.entity.binary_sensor.motion",snapshot("available","off"));plugin.configure(settings);
         for(int i=1;i<=5;i++) assert host.data.get("info"+i+"Visible").equals(false);
         String oldLayout=(String)settings.get("infoLayout");
-        for(String theme : Arrays.asList("christmas","christmas-snow")) {
+        for(String theme : Arrays.asList("christmas","christmas-snow","branch-snow")) {
             settings.put("infoLayout","theme="+theme+";"+oldLayout);plugin.configure(settings);
             assert host.data.get("christmasTheme").equals(theme);
             assert host.data.get("infoPosition").equals("left");

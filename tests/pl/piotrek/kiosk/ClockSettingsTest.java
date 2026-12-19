@@ -43,7 +43,7 @@ final class ClockSettingsTest {
         plugin.stop();
         host=new ClockPluginTest.Host();plugin=new ClockPlugin();host.plugin=plugin;plugin.start(host,forms);
         assert host.saves==0;assert host.data.get("info1Visible").equals(false) : "empty list repopulated on restart";plugin.stop();
-        for(String layout:Arrays.asList("icons=off;layout=bottom;","layout=left;","theme=christmas;layout=left;")) {
+        for(String layout:Arrays.asList("icons=off;layout=bottom;","layout=left;","theme=christmas;layout=left;","theme=branch-snow;layout=left;")) {
             old.put("infoLayout",layout);migrated=ClockSettings.migrate(old);
             assert ClockSettings.effective(migrated).get("infoLayout").equals(layout);
         }
