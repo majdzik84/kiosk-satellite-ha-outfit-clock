@@ -2,9 +2,15 @@
 
 Wygaszacz KioskSatellite SDK 1: zegar HH:mm i polska data (Europe/Warsaw), temperatura HA i lokalne animowane ikony pogody. Czcionka Outfit (300/400/600) jest w paczce. HTML nie pobiera nic z internetu i nie zawiera tokenu HA.
 
-Pobieranie: [ZIP pluginu 1.7.1](https://github.com/majdzik84/kiosk-satellite-ha-outfit-clock/releases/download/v1.7.1/ha-outfit-clock-1.7.1.zip) · [konfigurator offline](https://github.com/majdzik84/kiosk-satellite-ha-outfit-clock/releases/download/v1.7.1/konfigurator-ikon.html) · [wszystkie wydania](https://github.com/majdzik84/kiosk-satellite-ha-outfit-clock/releases).
+Pobieranie: [ZIP pluginu 1.9.0](https://github.com/majdzik84/kiosk-satellite-ha-outfit-clock/releases/download/v1.9.0/ha-outfit-clock-1.9.0.zip) · [wersja 1.8.3 dla starszych KS](https://github.com/majdzik84/kiosk-satellite-ha-outfit-clock/releases/tag/v1.8.3) · [wszystkie wydania](https://github.com/majdzik84/kiosk-satellite-ha-outfit-clock/releases).
 
 Dokumentacja: [historia zmian](CHANGELOG.md), [wydanie 1.7.1](docs/RELEASE-1.7.1.md), [współtworzenie](CONTRIBUTING.md).
+
+## Nowość w 1.9.0 — bez generatora
+
+Wymaga **KioskSatellite 2026.12.19+**. Nazwy, ikony, rozmiary i kolory ustawisz na tablecie lub w Remote Admin. Lista **Pozycje paska** mieści pięć edytowalnych pozycji i pozwala zmieniać kolejność. Są wyszukiwarka MDI, własne ikony oraz osobne opcje położenia i widoczności paska i motywu świątecznego. Bez harmonogramu motywów.
+
+Aktualizuj bez odinstalowywania. Pierwsze uruchomienie przenosi zapisane ustawienia do formularzy. [Instrukcja 1.9.0 i zasady migracji](docs/RELEASE-1.9.0.md). Dotychczasowy renderer HTML i wygląd pozostają bez zmian. Poniższe opisy konfiguratora i limitu 20 ustawień odnoszą się do poprzedniego formatu zachowanego dla zgodności.
 
 ## Podgląd
 

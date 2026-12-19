@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "id": "ha-outfit-clock",
   "name": "Zegar HA Outfit",
-  "version": "1.8.3",
+  "version": "1.9.0",
   "apiVersion": 1,
   "minAndroidSdk": 24,
   "entryClass": "pl.piotrek.kiosk.ClockPlugin",
-  "description": "Lokalny wygaszacz z zegarem Outfit, polską datą, temperaturą i animowanymi ikonami pogody z Home Assistant.",
+  "description": "Zegar Outfit, polska data, pogoda i pięć ikon HA. Konfiguracja w KioskSatellite i Remote Admin, bez generatora.",
   "author": "Piotrek",
   "license": "Apache-2.0",
   "capabilities": [
@@ -14,6 +14,19 @@
     "host.read"
   ],
   "settings": [
+    {
+      "key": "configurationMode",
+      "title": "Sposób konfiguracji",
+      "type": "select",
+      "default": "Automatyczne przeniesienie",
+      "options": [
+        "Automatyczne przeniesienie",
+        "Formularze",
+        "Poprzedni format"
+      ],
+      "group": "Konfiguracja",
+      "description": "Przy pierwszym włączeniu przenosi dotychczasowe ikony i motyw do formularzy. Poprzedni format pozostaje dostępny jako kopia zgodności."
+    },
     {
       "key": "temperatureEntity",
       "title": "Encja temperatury",
@@ -137,56 +150,221 @@
       "group": "Jedynki w godzinie"
     },
     {
+      "key": "infoVisibility",
+      "title": "Widoczność paska",
+      "type": "select",
+      "default": "Zawsze",
+      "options": [
+        "Zawsze",
+        "Gdy dowolna encja jest aktywna",
+        "Wyłączony"
+      ],
+      "group": "Ikony informacyjne",
+      "visibleWhen": {
+        "key": "configurationMode",
+        "equals": "Formularze"
+      },
+      "description": "Tryb warunkowy pokazuje cały pasek, również nieaktywne pozycje."
+    },
+    {
+      "key": "infoPosition",
+      "title": "Położenie paska",
+      "type": "select",
+      "default": "Po lewej",
+      "options": [
+        "Po lewej",
+        "Na dole"
+      ],
+      "group": "Ikony informacyjne",
+      "visibleWhen": {
+        "key": "configurationMode",
+        "equals": "Formularze"
+      }
+    },
+    {
+      "key": "infoItems",
+      "title": "Pozycje paska",
+      "type": "list",
+      "default": [],
+      "maxItems": 5,
+      "addTitle": "Dodaj pozycję",
+      "row": {
+        "title": "entity",
+        "subtitle": "name",
+        "icon": "icon"
+      },
+      "fields": [
+        {
+          "key": "entity",
+          "title": "Encja Home Assistant",
+          "type": "entity",
+          "default": "",
+          "required": true
+        },
+        {
+          "key": "name",
+          "title": "Własna nazwa (pusta: nazwa z HA)",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "key": "iconSource",
+          "title": "Rodzaj ikony",
+          "type": "select",
+          "default": "Automatycznie z HA",
+          "options": [
+            "Automatycznie z HA",
+            "Ikona MDI",
+            "Brama przesuwna",
+            "Brama garażowa",
+            "Okno",
+            "Zamek"
+          ]
+        },
+        {
+          "key": "icon",
+          "title": "Ikona MDI",
+          "type": "icon",
+          "default": "",
+          "visibleWhen": {
+            "key": "iconSource",
+            "equals": "Ikona MDI"
+          }
+        },
+        {
+          "key": "iconSize",
+          "title": "Rozmiar ikony",
+          "type": "number",
+          "default": 100,
+          "min": 50,
+          "max": 200,
+          "step": 5,
+          "unit": "%"
+        },
+        {
+          "key": "textSize",
+          "title": "Rozmiar nazwy",
+          "type": "number",
+          "default": 100,
+          "min": 50,
+          "max": 200,
+          "step": 5,
+          "unit": "%"
+        },
+        {
+          "key": "activeColor",
+          "title": "Kolor aktywny",
+          "type": "color",
+          "default": "#FF4B4B"
+        },
+        {
+          "key": "inactiveColor",
+          "title": "Kolor nieaktywny",
+          "type": "color",
+          "default": "#444444"
+        }
+      ],
+      "group": "Ikony informacyjne",
+      "visibleWhen": {
+        "key": "configurationMode",
+        "equals": "Formularze"
+      },
+      "description": "Do pięciu pozycji. Otwórz pozycję, aby zmienić nazwę, ikonę, rozmiary i kolory. Możesz zmieniać kolejność."
+    },
+    {
+      "key": "christmasTheme",
+      "title": "Motyw świąteczny",
+      "type": "select",
+      "default": "Wyłączony",
+      "options": [
+        "Wyłączony",
+        "Złote ozdoby",
+        "Złote ozdoby i śnieg"
+      ],
+      "group": "Motyw",
+      "visibleWhen": {
+        "key": "configurationMode",
+        "equals": "Formularze"
+      }
+    },
+    {
       "key": "infoEntity1",
       "title": "Pozycja 1 — encja",
       "type": "entity",
       "default": "",
-      "group": "Ikony informacyjne",
-      "description": "Pusta encja ukrywa pozycję. Obsługa zamków, bram i czujników otwarcia; pozostałe encje pokazują swój stan."
+      "group": "Poprzednia konfiguracja",
+      "description": "Pusta encja ukrywa pozycję. Obsługa zamków, bram i czujników otwarcia; pozostałe encje pokazują swój stan.",
+      "visibleWhen": {
+        "key": "configurationMode",
+        "equals": "Poprzedni format"
+      }
     },
     {
       "key": "infoEntity2",
       "title": "Pozycja 2 — encja",
       "type": "entity",
       "default": "",
-      "group": "Ikony informacyjne",
-      "description": "Pusta encja ukrywa pozycję. Obsługa zamków, bram i czujników otwarcia; pozostałe encje pokazują swój stan."
+      "group": "Poprzednia konfiguracja",
+      "description": "Pusta encja ukrywa pozycję. Obsługa zamków, bram i czujników otwarcia; pozostałe encje pokazują swój stan.",
+      "visibleWhen": {
+        "key": "configurationMode",
+        "equals": "Poprzedni format"
+      }
     },
     {
       "key": "infoEntity3",
       "title": "Pozycja 3 — encja",
       "type": "entity",
       "default": "",
-      "group": "Ikony informacyjne",
-      "description": "Pusta encja ukrywa pozycję. Obsługa zamków, bram i czujników otwarcia; pozostałe encje pokazują swój stan."
+      "group": "Poprzednia konfiguracja",
+      "description": "Pusta encja ukrywa pozycję. Obsługa zamków, bram i czujników otwarcia; pozostałe encje pokazują swój stan.",
+      "visibleWhen": {
+        "key": "configurationMode",
+        "equals": "Poprzedni format"
+      }
     },
     {
       "key": "infoEntity4",
       "title": "Pozycja 4 — encja",
       "type": "entity",
       "default": "",
-      "group": "Ikony informacyjne",
-      "description": "Pusta encja ukrywa pozycję. Obsługa zamków, bram i czujników otwarcia; pozostałe encje pokazują swój stan."
+      "group": "Poprzednia konfiguracja",
+      "description": "Pusta encja ukrywa pozycję. Obsługa zamków, bram i czujników otwarcia; pozostałe encje pokazują swój stan.",
+      "visibleWhen": {
+        "key": "configurationMode",
+        "equals": "Poprzedni format"
+      }
     },
     {
       "key": "infoEntity5",
       "title": "Pozycja 5 — encja",
       "type": "entity",
       "default": "",
-      "group": "Ikony informacyjne",
-      "description": "Pusta encja ukrywa pozycję. Obsługa zamków, bram i czujników otwarcia; pozostałe encje pokazują swój stan."
+      "group": "Poprzednia konfiguracja",
+      "description": "Pusta encja ukrywa pozycję. Obsługa zamków, bram i czujników otwarcia; pozostałe encje pokazują swój stan.",
+      "visibleWhen": {
+        "key": "configurationMode",
+        "equals": "Poprzedni format"
+      }
     },
     {
       "key": "infoLayout",
       "title": "Nazwy, ikony i wygląd pięciu pozycji",
       "type": "string",
       "default": "layout=left;Brama|100|100;Zamek wejściowy|100|100;Pozycja 3|100|100;Pozycja 4|100|100;Pozycja 5|100|100",
-      "group": "Ikony informacyjne",
-      "description": "Układ po lewej lub na dole wybierz w konfigurator-ikon.html, potem wklej wynik. Prefiks layout=left; lub layout=bottom; przed pięcioma pozycjami. Stare ustawienia zachowują dolny rząd."
+      "group": "Poprzednia konfiguracja",
+      "description": "Układ po lewej lub na dole wybierz w konfigurator-ikon.html, potem wklej wynik. Prefiks layout=left; lub layout=bottom; przed pięcioma pozycjami. Stare ustawienia zachowują dolny rząd.",
+      "visibleWhen": {
+        "key": "configurationMode",
+        "equals": "Poprzedni format"
+      }
     }
   ],
   "commands": [],
   "groups": [
+    {
+      "title": "Konfiguracja"
+    },
     {
       "title": "Home Assistant"
     },
@@ -201,6 +379,13 @@
     },
     {
       "title": "Ikony informacyjne"
+    },
+    {
+      "title": "Motyw"
+    },
+    {
+      "title": "Poprzednia konfiguracja"
     }
-  ]
+  ],
+  "minAppVersion": "2026.12.19"
 }

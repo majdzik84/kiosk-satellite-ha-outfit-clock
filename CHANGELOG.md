@@ -1,9 +1,18 @@
 # Historia zmian
 
+## 1.9.0
+
+- Konfiguracja nazw, ikon, rozmiarów i kolorów bezpośrednio w KioskSatellite i Remote Admin: lista do pięciu pozycji z możliwością zmiany kolejności.
+- Wyszukiwarka MDI oraz wybór automatyczny lub własne ikony bramy, garażu, okna i zamka.
+- Osobne pola widoczności paska, jego położenia i motywu świątecznego. Bez harmonogramu motywów.
+- Jednorazowe przeniesienie wcześniejszych ustawień przy pierwszym uruchomieniu. Stare pola zachowane w trybie „Poprzedni format”.
+- Wymaga KioskSatellite 2026.12.19+. Renderer HTML i wygląd z 1.8.3 pozostają bez zmian.
+
 ## 1.8.3 — 2026-12-16
 
 - Subtelny, asymetryczny zestaw różnych gwiazdek, śnieżynek i punktów w prawym górnym rogu, inspirowany zdjęciem użytkownika.
 - Statyczne złote cieniowanie gradientem; choinka bez zmian.
+- Jaśniejsze i większe płatki śniegu, bez zwiększania liczby płatków i limitu klatek.
 
 ## 1.8.2 — 2026-12-16
 
