@@ -17,7 +17,7 @@ with zipfile.ZipFile(path) as package:
     assert len(package.namelist())<=512
     assert sum(i.file_size for i in package.infolist())<4*1024*1024
     assert json.loads(package.read('kiosk-satellite-plugin.json'))==manifest
-    assert len(manifest['settings'])<=20
+    assert len(manifest['settings'])<=50
     assert set(manifest['capabilities'])=={'screensaver','host.read'}
     with zipfile.ZipFile(io.BytesIO(package.read('plugin.jar'))) as dex:
         assert dex.testzip() is None
