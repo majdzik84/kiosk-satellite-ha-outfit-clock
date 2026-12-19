@@ -83,3 +83,9 @@ snow.events.visibilitychange();assert.equal(snow.frames.size,1);
 snow.events.pagehide();assert.equal(snow.frames.size,0);
 assert.equal(canvas.width,1);assert.equal(canvas.height,1);
 console.log('PASS: theme defaults off, static mode has no animation, snow bitmap bounded, pause/resume and cleanup');
+
+const branch=fixture('2026-12-16T10:00:00Z',{christmasTheme:'branch-snow'});
+assert.equal(branch.document.body.children[0].children[0].src,'branch.svg');
+assert.equal(branch.frames.size,1);
+branch.events.pagehide();assert.equal(branch.frames.size,0);
+console.log('PASS: branch motif selects its local artwork, starts bounded snow and cleans up');
