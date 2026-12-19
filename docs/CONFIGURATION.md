@@ -1,5 +1,11 @@
 # Instalacja i konfiguracja krok po kroku
 
+## Wersja 1.9.0: formularze w KS, bez generatora
+
+Wymagany KS 2026.12.19+. Aktualizuj bez odinstalowywania. Po włączeniu wtyczki wcześniejsze ustawienia są jednorazowo przenoszone do formularzy. W **Ikony informacyjne → Pozycje paska** edytujesz encję, nazwę, ikonę, rozmiary i kolory. Wybór motywu jest osobnym polem. [Pełna instrukcja 1.9.0](RELEASE-1.9.0.md).
+
+Poniższe sekcje o konfiguratorze HTML opisują poprzedni format (do 1.8.3), zachowany jako opcja zgodności. Nie są wymagane w trybie „Formularze”.
+
 ## 1. Przygotowanie aplikacji
 
 Zainstaluj KioskSatellite obsługujący pluginy SDK 1 oraz wygaszacze inline. Skonfiguruj połączenie aplikacji z Home Assistant. Minimalny Android pluginu to 7 / API 24; sama wersja Androida nie gwarantuje zgodności wszystkich funkcji hosta.
