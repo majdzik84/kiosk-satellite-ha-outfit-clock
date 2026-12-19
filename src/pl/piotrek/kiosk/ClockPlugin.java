@@ -28,7 +28,11 @@ public final class ClockPlugin implements KioskPlugin {
 
     @Override public synchronized void configure(Map<String,Object> next) {
         if (host == null) return;
-        settings = new LinkedHashMap<>(next);
+        if (ClockSettings.AUTO.equals(next.get("configurationMode"))) {
+            next = ClockSettings.migrate(next);
+            host.saveSettings(next);
+        }
+        settings = ClockSettings.effective(next);
         Set<String> desired = new HashSet<>();
         for (String key : Arrays.asList("temperatureEntity","weatherEntity","sunEntity")) {
             String id = text(settings.get(key));
@@ -162,7 +166,7 @@ public final class ClockPlugin implements KioskPlugin {
             String id=text(settings.get("infoEntity"+i));
             data.put("info"+i+"Visible",iconsEnabled && !id.isEmpty());
             if (!iconsEnabled || id.isEmpty()) continue;
-            String[] row=(rows.length>=i ? rows[i-1] : "").split("\\|",-1);
+            String[] row=ClockSettings.row(settings,i,rows);
             Map<String,Object> snapshot=snapshots.get(id);
             if (snapshot==null) snapshot=Collections.emptyMap();
             String name=row[0].trim();
