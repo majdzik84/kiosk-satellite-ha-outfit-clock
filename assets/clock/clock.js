@@ -116,13 +116,13 @@ document.addEventListener('visibilitychange',() => { if (!document.hidden) { upd
 setInterval(updateTime,1000);
 
 // No decoration, canvas or animation work unless explicitly enabled.
-if (options.christmasTheme === 'christmas' || options.christmasTheme === 'christmas-snow') {
+if (['christmas','christmas-snow','branch-snow'].includes(options.christmasTheme)) {
  const layer=document.createElement('div'); layer.className='christmas-layer';
  layer.setAttribute('aria-hidden','true');
  const decoration=document.createElement('img'); decoration.className='christmas-decoration';
- decoration.src='christmas.svg'; decoration.alt=''; layer.appendChild(decoration);
+ decoration.src=options.christmasTheme === 'branch-snow' ? 'branch.svg' : 'christmas.svg'; decoration.alt=''; layer.appendChild(decoration);
  document.body.insertBefore(layer,document.body.firstChild);
- if (options.christmasTheme === 'christmas-snow' &&
+ if ((options.christmasTheme === 'christmas-snow' || options.christmasTheme === 'branch-snow') &&
      !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
   startChristmasSnow(layer);
  }
