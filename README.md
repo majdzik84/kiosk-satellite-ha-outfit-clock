@@ -8,7 +8,7 @@ Dokumentacja: [historia zmian](CHANGELOG.md), [wydanie 1.7.1](docs/RELEASE-1.7.1
 
 ## Nowy wygląd w 1.11.0
 
-**Złote narożniki ze śniegiem** zastępują gałązkę i bombki. W czterech narożnikach są ostrokrzew, gałązki świerku i gwiazdki; u góry wiszą bombki. Wybrany poprzednio motyw gałązki otrzymuje nowy wygląd automatycznie, bez zmiany zegara, encji i kolorów. W ustawieniach wybierz **Motyw → Motyw świąteczny → Złote narożniki ze śniegiem**. Dekoracje są statyczne i lokalne; śnieg zachowuje dotychczasowe limity.
+**Narożniki ze śniegiem** zastępują gałązkę i bombki. W czterech narożnikach są ostrokrzew, gałązki świerku i gwiazdki; u góry wiszą bombki. Wybrany poprzednio motyw gałązki otrzymuje nowy wygląd automatycznie, bez zmiany zegara, encji i kolorów. W ustawieniach wybierz **Motyw → Motyw świąteczny → Narożniki ze śniegiem**. Dekoracje są statyczne i lokalne; śnieg zachowuje dotychczasowe limity.
 
 ## Motyw z 1.10.0 (zastąpiony w 1.11.0)
 

@@ -4,7 +4,7 @@
 
 - Złote ostrokrzewy, gałązki świerku, gwiazdki i górne bombki w czterech narożnikach zastępują motyw gałązki z bombkami.
 - Grafika wektorowa odwzorowuje zaakceptowane narożniki; zegar, data i pogoda nadal są rysowane przez plugin.
-- Wybrany wcześniej motyw gałązki automatycznie otrzymuje nowy wygląd i nazwę „Złote narożniki ze śniegiem”.
+- Wybrany wcześniej motyw gałązki automatycznie otrzymuje nowy wygląd i nazwę „Narożniki ze śniegiem”.
 - Ta sama animacja śniegu i limity. Pozostałe motywy i ustawienia pozostają zapisane.
 
 ## 1.10.0
