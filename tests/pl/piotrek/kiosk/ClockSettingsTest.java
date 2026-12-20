@@ -43,6 +43,12 @@ final class ClockSettingsTest {
         plugin.stop();
         host=new ClockPluginTest.Host();plugin=new ClockPlugin();host.plugin=plugin;plugin.start(host,forms);
         assert host.saves==0;assert host.data.get("info1Visible").equals(false) : "empty list repopulated on restart";plugin.stop();
+        Map<String,Object> previous=new LinkedHashMap<>(forms);
+        previous.put("christmasTheme","Gałązka i bombki ze śniegiem");
+        host=new ClockPluginTest.Host();plugin=new ClockPlugin();host.plugin=plugin;plugin.start(host,previous);
+        assert host.saves==1;assert host.saved.get("christmasTheme").equals("Narożniki ze śniegiem");
+        assert host.data.get("christmasTheme").equals("branch-snow");
+        plugin.configure(host.saved);assert host.saves==1 : "theme rename repeated";plugin.stop();
         for(String layout:Arrays.asList("icons=off;layout=bottom;","layout=left;","theme=christmas;layout=left;","theme=branch-snow;layout=left;")) {
             old.put("infoLayout",layout);migrated=ClockSettings.migrate(old);
             assert ClockSettings.effective(migrated).get("infoLayout").equals(layout);
