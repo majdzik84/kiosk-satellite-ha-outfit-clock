@@ -14,7 +14,7 @@ final class ClockSettings {
     static Map<String,Object> migrate(Map<String,Object> source) {
         Map<String,Object> next=new LinkedHashMap<>(source);
         String layout=text(source.get("infoLayout")), theme="Wyłączony";
-        if(layout.startsWith("theme=branch-snow;")) { theme="Złote narożniki ze śniegiem";layout=layout.substring(18); }
+        if(layout.startsWith("theme=branch-snow;")) { theme="Narożniki ze śniegiem";layout=layout.substring(18); }
         else if(layout.startsWith("theme=christmas-snow;")) { theme="Złote ozdoby i śnieg";layout=layout.substring(21); }
         else if(layout.startsWith("theme=christmas;")) { theme="Złote ozdoby";layout=layout.substring(16); }
         String visibility="Zawsze";
@@ -53,7 +53,7 @@ final class ClockSettings {
         List<Map<?,?>> rows=items(source);
         for(int i=1;i<=5;i++) next.put("infoEntity"+i,i<=rows.size()?text(rows.get(i-1).get("entity")):"");
         String theme=text(source.get("christmasTheme")),visibility=text(source.get("infoVisibility"));
-        String prefix=("Złote narożniki ze śniegiem".equals(theme)||"Gałązka i bombki ze śniegiem".equals(theme))?"theme=branch-snow;":
+        String prefix=("Narożniki ze śniegiem".equals(theme)||"Gałązka i bombki ze śniegiem".equals(theme))?"theme=branch-snow;":
             "Złote ozdoby i śnieg".equals(theme)?"theme=christmas-snow;":("Złote ozdoby".equals(theme)?"theme=christmas;":"");
         prefix+="Wyłączony".equals(visibility)?"icons=off;":("Gdy dowolna encja jest aktywna".equals(visibility)?"icons=active;":"");
         next.put("infoLayout",prefix+("Na dole".equals(source.get("infoPosition"))?"layout=bottom;":"layout=left;"));return next;

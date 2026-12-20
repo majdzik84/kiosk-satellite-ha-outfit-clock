@@ -30,7 +30,7 @@ public final class ClockPlugin implements KioskPlugin {
         if (host == null) return;
         if (ClockSettings.forms(next) && "Gałązka i bombki ze śniegiem".equals(next.get("christmasTheme"))) {
             next = new LinkedHashMap<>(next);
-            next.put("christmasTheme","Złote narożniki ze śniegiem");
+            next.put("christmasTheme","Narożniki ze śniegiem");
             host.saveSettings(next);
         }
         if (ClockSettings.AUTO.equals(next.get("configurationMode"))) {
