@@ -28,6 +28,11 @@ public final class ClockPlugin implements KioskPlugin {
 
     @Override public synchronized void configure(Map<String,Object> next) {
         if (host == null) return;
+        if (ClockSettings.forms(next) && "Gałązka i bombki ze śniegiem".equals(next.get("christmasTheme"))) {
+            next = new LinkedHashMap<>(next);
+            next.put("christmasTheme","Złote narożniki ze śniegiem");
+            host.saveSettings(next);
+        }
         if (ClockSettings.AUTO.equals(next.get("configurationMode"))) {
             next = ClockSettings.migrate(next);
             host.saveSettings(next);
