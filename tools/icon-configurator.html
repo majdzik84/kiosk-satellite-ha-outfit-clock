@@ -19,7 +19,7 @@ const positionLabel=document.createElement('label');positionLabel.textContent='P
 const cardsContainer=document.getElementById('cards');cardsContainer.before(positionLabel,position);position.style.marginBottom='24px';
 position.addEventListener('change',update);
 const theme=document.createElement('select');theme.id='christmas-theme';theme.style.cssText=position.style.cssText;
-theme.innerHTML='<option value="off">Wyłączony</option><option value="christmas">Złote ozdoby — bez animacji</option><option value="christmas-snow">Złote ozdoby i delikatny śnieg</option><option value="branch-snow">Złote narożniki ze śniegiem (1.11.0+)</option>';
+theme.innerHTML='<option value="off">Wyłączony</option><option value="christmas">Złote ozdoby — bez animacji</option><option value="christmas-snow">Złote ozdoby i delikatny śnieg</option><option value="branch-snow">Narożniki ze śniegiem (1.11.0+)</option>';
 const themeLabel=document.createElement('label');themeLabel.textContent='Motyw świąteczny (plugin 1.8.0+)';themeLabel.htmlFor=theme.id;
 cardsContainer.before(themeLabel,theme);theme.addEventListener('change',update);
 const themeNote=document.createElement('p');themeNote.textContent='Najlżejszy wariant: same ozdoby. Śnieg zwiększa obciążenie grafiki. Wczytaj stare ustawienia przed zmianą motywu, aby zachować nazwy i ikony.';cardsContainer.before(themeNote);
