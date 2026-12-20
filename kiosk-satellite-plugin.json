@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "ha-outfit-clock",
   "name": "Zegar HA Outfit",
-  "version": "1.11.0",
+  "version": "1.11.1",
   "apiVersion": 1,
   "minAndroidSdk": 24,
   "entryClass": "pl.piotrek.kiosk.ClockPlugin",
@@ -280,7 +280,6 @@
         "Wyłączony",
         "Złote ozdoby",
         "Złote ozdoby i śnieg",
-        "Gałązka i bombki ze śniegiem",
         "Narożniki ze śniegiem"
       ],
       "group": "Motyw",
@@ -288,7 +287,7 @@
         "key": "configurationMode",
         "equals": "Formularze"
       },
-      "description": "Złote narożniki zastępują gałązkę z bombkami. Stara nazwa jest zachowana dla zgodności i po wyborze przechodzi na nową."
+      "description": "Narożniki ze śniegiem: złote ozdoby w rogach. Przy widocznym lewym pasku dwa lewe narożniki przesuwają się za pasek."
     },
     {
       "key": "infoEntity1",
